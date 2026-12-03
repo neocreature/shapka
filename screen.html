@@ -2,75 +2,94 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Шапки зала · Compliance Forum 2026</title>
 <style>
-:root{--bg:#0f1a33;--card:#fff;--ink:#1c1b19;--muted:#6f6a62;--red:#c8312b;--green:#1f7a4a;--gold:#e0b45a}
+:root{--green:#1f7a4a;--gold:#e0b45a;--ink:#1d1d1b}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 30%,#1b2b52,#0b1224 70%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
-header{display:flex;align-items:center;justify-content:space-between;padding:2.2vh 3vw 1vh}
-.k{color:var(--gold);letter-spacing:.18em;font-weight:700;font-size:1.4vh;text-transform:uppercase}
-h1{margin:.4vh 0 0;font-size:4.6vh;font-weight:600}
+header{display:flex;align-items:center;justify-content:space-between;padding:2.4vh 3vw 1.2vh;height:16vh}
+.k{color:var(--gold);letter-spacing:.18em;font-weight:700;font-size:1.5vh;text-transform:uppercase}
+h1{margin:.5vh 0 0;font-size:5vh;font-weight:600}
 .right{display:flex;align-items:center;gap:1.6vw}
-.count{font-size:7vh;font-weight:700;line-height:1;text-align:right}.count small{display:block;font-size:1.5vh;font-weight:500;color:#aab3c9;letter-spacing:.08em}
-.qr{width:12vh;height:12vh;background:#fff;padding:.6vh;border-radius:1vh}
-#wall{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:1.6vh 1.4vw;padding:1vh 3vw 3vh;height:calc(100vh - 17vh);align-content:start}
-.card{background:var(--card);color:var(--ink);border-radius:1.6vh;padding:1.8vh 1.4vw;box-shadow:0 1.5vh 4vh rgba(0,0,0,.35);
-  animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;cursor:pointer;overflow:hidden}
-@keyframes pop{0%{transform:translateY(4vh) scale(.6);opacity:0}100%{transform:none;opacity:1}}
-.card .was{color:var(--red);font-weight:700;font-size:var(--fs1,1.9vh);display:flex;gap:.6vw;align-items:center}
-.card .was s{text-decoration-thickness:2px}
-.x,.ok{display:inline-grid;place-items:center;width:2.4vh;height:2.4vh;border-radius:50%;font-size:1.4vh;font-weight:800;flex:none}
-.x{background:#fbeceb;color:var(--red)}.ok{background:#e8f4ed;color:var(--green)}
-.card .lead{margin-top:.9vh;font-size:var(--fs2,1.75vh);line-height:1.35}
-.card .proof{margin-top:.9vh;display:flex;gap:.6vw;color:var(--green);font-weight:650;font-size:var(--fs2,1.75vh);line-height:1.3}
-.card.new{outline:.4vh solid var(--gold)}
-.empty{grid-column:1/-1;text-align:center;color:#aab3c9;font-size:3vh;margin-top:20vh}
-#focus{position:fixed;inset:0;background:rgba(5,10,25,.82);display:none;place-items:center;z-index:5}
+.count{font-size:7.5vh;font-weight:700;line-height:1;text-align:right}.count small{display:block;font-size:1.5vh;font-weight:500;color:#aab3c9;letter-spacing:.08em}
+.qr{width:12.5vh;height:12.5vh;background:#fff;padding:.6vh;border-radius:1vh}
+#view{position:relative;height:84vh;overflow:hidden;padding:0 3vw;
+  -webkit-mask-image:linear-gradient(transparent,#000 3vh,#000 calc(100% - 6vh),transparent);mask-image:linear-gradient(transparent,#000 3vh,#000 calc(100% - 6vh),transparent)}
+#wall{display:grid;grid-template-columns:repeat(3,1fr);gap:2vh 2vw;align-items:start;padding-top:2vh}
+#wall.scroll{animation:scrollup var(--dur,60s) linear infinite}
+@keyframes scrollup{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--h)))}}
+.sheet{break-inside:avoid;background:#fbfaf7;color:var(--ink);border-radius:.6vh;padding:3vh 2.2vw 2.6vh;
+  box-shadow:0 1.8vh 4vh rgba(0,0,0,.4);min-height:30vh;font-family:Georgia,"Times New Roman",serif;cursor:pointer;position:relative}
+.sheet.new{animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+.sheet.new::after{content:"новая";position:absolute;top:1.4vh;right:1.4vw;font:700 1.2vh -apple-system,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a5b16;background:var(--gold);padding:.4vh .7vw;border-radius:2vh}
+@keyframes pop{0%{transform:translateY(5vh) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.nm{text-align:center;font-size:2.4vh;letter-spacing:.06em}
+.nm b{letter-spacing:.12em}
+.ct{text-align:center;font:1.35vh -apple-system,Arial,sans-serif;color:#8a857b;margin-top:.6vh}
+.ct i{display:inline-block;width:5vw;height:.9vh;background:#e4e0d8;border-radius:.5vh;vertical-align:middle;margin:0 .3vw}
+.rule{height:1px;background:#d9d4ca;margin:1.6vh 0}
+.lead{font-size:1.95vh;line-height:1.5}
+.proof{margin-top:1.2vh;font:600 1.85vh/1.4 -apple-system,Arial,sans-serif;color:var(--green);display:flex;gap:.6vw}
+.ok{display:inline-grid;place-items:center;width:2.4vh;height:2.4vh;border-radius:50%;background:#e8f4ed;font-size:1.4vh;flex:none;margin-top:.15vh}
+.empty{text-align:center;color:#aab3c9;font-size:3vh;margin-top:22vh}
+#focus{position:fixed;inset:0;background:rgba(5,10,25,.85);display:none;place-items:center;z-index:5}
 #focus.on{display:grid}
-#focus .card{width:70vw;padding:5vh 4vw;--fs1:4vh;--fs2:3.6vh;cursor:default}
-#focus .x,#focus .ok{width:5vh;height:5vh;font-size:3vh}
+#focus .sheet{width:62vw;padding:6vh 5vw;cursor:default;animation:none}
+#focus .sheet::after{display:none}
+#focus .nm{font-size:4vh}#focus .ct{font-size:2vh}#focus .lead{font-size:3.4vh}#focus .proof{font-size:3.2vh}#focus .ok{width:4vh;height:4vh;font-size:2.4vh}
 </style></head><body>
 <header><div><div class="k">Compliance Forum 2026 · интерактив</div><h1>Шапки зала</h1></div>
 <div class="right"><div class="count"><span id="n">0</span><small>ШАПОК</small></div>
 <svg class="qr" viewBox="0 0 31 31" shape-rendering="crispEdges"><path d="M1 1h7v1H1zM10 1h3v1H10zM15 1h1v1H15zM17 1h2v1H17zM23 1h7v1H23zM1 2h1v1H1zM7 2h1v1H7zM12 2h4v1H12zM17 2h1v1H17zM21 2h1v1H21zM23 2h1v1H23zM29 2h1v1H29zM1 3h1v1H1zM3 3h3v1H3zM7 3h1v1H7zM10 3h3v1H10zM15 3h2v1H15zM19 3h1v1H19zM23 3h1v1H23zM25 3h3v1H25zM29 3h1v1H29zM1 4h1v1H1zM3 4h3v1H3zM7 4h1v1H7zM9 4h1v1H9zM11 4h2v1H11zM15 4h1v1H15zM17 4h2v1H17zM20 4h2v1H20zM23 4h1v1H23zM25 4h3v1H25zM29 4h1v1H29zM1 5h1v1H1zM3 5h3v1H3zM7 5h1v1H7zM9 5h1v1H9zM11 5h1v1H11zM13 5h2v1H13zM17 5h5v1H17zM23 5h1v1H23zM25 5h3v1H25zM29 5h1v1H29zM1 6h1v1H1zM7 6h1v1H7zM10 6h2v1H10zM14 6h2v1H14zM17 6h1v1H17zM19 6h1v1H19zM21 6h1v1H21zM23 6h1v1H23zM29 6h1v1H29zM1 7h7v1H1zM9 7h1v1H9zM11 7h1v1H11zM13 7h1v1H13zM15 7h1v1H15zM17 7h1v1H17zM19 7h1v1H19zM21 7h1v1H21zM23 7h7v1H23zM10 8h1v1H10zM13 8h2v1H13zM16 8h1v1H16zM19 8h3v1H19zM1 9h2v1H1zM6 9h3v1H6zM10 9h2v1H10zM13 9h1v1H13zM15 9h1v1H15zM18 9h1v1H18zM25 9h2v1H25zM1 10h1v1H1zM3 10h1v1H3zM5 10h2v1H5zM11 10h1v1H11zM15 10h2v1H15zM20 10h1v1H20zM22 10h1v1H22zM24 10h2v1H24zM27 10h2v1H27zM2 11h1v1H2zM4 11h1v1H4zM7 11h2v1H7zM10 11h1v1H10zM12 11h2v1H12zM16 11h1v1H16zM22 11h1v1H22zM24 11h1v1H24zM2 12h1v1H2zM5 12h2v1H5zM8 12h2v1H8zM11 12h2v1H11zM15 12h1v1H15zM20 12h2v1H20zM23 12h1v1H23zM25 12h2v1H25zM1 13h2v1H1zM4 13h1v1H4zM6 13h2v1H6zM9 13h3v1H9zM14 13h3v1H14zM21 13h1v1H21zM23 13h2v1H23zM29 13h1v1H29zM1 14h1v1H1zM4 14h1v1H4zM11 14h1v1H11zM13 14h5v1H13zM19 14h2v1H19zM23 14h3v1H23zM28 14h2v1H28zM1 15h1v1H1zM3 15h2v1H3zM7 15h4v1H7zM14 15h6v1H14zM21 15h1v1H21zM24 15h1v1H24zM26 15h2v1H26zM3 16h3v1H3zM10 16h1v1H10zM13 16h3v1H13zM17 16h1v1H17zM19 16h1v1H19zM22 16h3v1H22zM27 16h1v1H27zM29 16h1v1H29zM2 17h1v1H2zM4 17h4v1H4zM13 17h1v1H13zM15 17h2v1H15zM18 17h2v1H18zM26 17h2v1H26zM1 18h1v1H1zM4 18h3v1H4zM9 18h1v1H9zM16 18h6v1H16zM23 18h3v1H23zM27 18h3v1H27zM1 19h2v1H1zM7 19h1v1H7zM11 19h1v1H11zM13 19h5v1H13zM20 19h4v1H20zM25 19h2v1H25zM29 19h1v1H29zM1 20h1v1H1zM4 20h1v1H4zM9 20h1v1H9zM12 20h1v1H12zM15 20h1v1H15zM19 20h2v1H19zM22 20h1v1H22zM24 20h2v1H24zM1 21h1v1H1zM3 21h3v1H3zM7 21h2v1H7zM12 21h1v1H12zM18 21h1v1H18zM21 21h5v1H21zM27 21h3v1H27zM9 22h3v1H9zM13 22h2v1H13zM16 22h1v1H16zM18 22h4v1H18zM25 22h2v1H25zM1 23h7v1H1zM9 23h2v1H9zM14 23h4v1H14zM19 23h3v1H19zM23 23h1v1H23zM25 23h3v1H25zM1 24h1v1H1zM7 24h1v1H7zM9 24h2v1H9zM13 24h2v1H13zM16 24h1v1H16zM20 24h2v1H20zM25 24h1v1H25zM28 24h1v1H28zM1 25h1v1H1zM3 25h3v1H3zM7 25h1v1H7zM11 25h4v1H11zM16 25h1v1H16zM20 25h7v1H20zM29 25h1v1H29zM1 26h1v1H1zM3 26h3v1H3zM7 26h1v1H7zM11 26h1v1H11zM16 26h5v1H16zM22 26h1v1H22zM26 26h2v1H26zM29 26h1v1H29zM1 27h1v1H1zM3 27h3v1H3zM7 27h1v1H7zM10 27h1v1H10zM12 27h2v1H12zM16 27h3v1H16zM20 27h1v1H20zM23 27h6v1H23zM1 28h1v1H1zM7 28h1v1H7zM9 28h1v1H9zM11 28h2v1H11zM16 28h1v1H16zM20 28h1v1H20zM22 28h2v1H22zM26 28h2v1H26zM29 28h1v1H29zM1 29h7v1H1zM9 29h1v1H9zM12 29h1v1H12zM18 29h3v1H18zM22 29h1v1H22zM24 29h1v1H24zM27 29h1v1H27z" fill="#000"/></svg></div></header>
-<div id="wall"><div class="empty">Отсканируйте QR-код — ваши шапки появятся здесь</div></div>
+<div id="view"><div id="wall"></div><div class="empty" id="empty">Отсканируйте QR-код — ваши шапки появятся здесь</div></div>
 <div id="focus"></div>
 <script>
 const SHEET="1ozVWdoqUqGS5bHc1NIaJJ8K7s9yLI5pkT9Wz9Th4LFI", GID="1556851221";
 const Q="select A,E,F,G,H,I,J,K where B='Да' and K is not null and K<>'' and not K contains 'ТЕСТ' order by A";
-const ADJ={"Ответственный":"Ответственный","Коммуникабельный":"Коммуникабельный","Стрессоустойчивый":"Стрессоустойчивый","Внимательный":"Внимательный к деталям","Обучаемый":"Быстро обучающийся","Инициативный":"Инициативный"};
-const seen=new Set(); const wall=document.getElementById("wall"); let total=0;
-function build(r){
+const wall=document.getElementById("wall"), view=document.getElementById("view");
+const seen=new Set(); let items=[];
+const esc=s=>String(s||"").replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+function html(r,isNew){
   const [t,role,exp0,sector,expertise,value,quality,example]=r;
-  const k=Object.keys(ADJ).find(x=>(quality||"").includes(x))||"Внимательный";
   const exp=exp0==="больше 10 лет"?"более 10 лет":exp0;
   const val=(value||"").replace(/^Готовлю/,"Готовит").replace(/^(\S+)ю(?=\s)/,"$1ет");
   const ex=(example||"").trim().replace(/\.$/,"");
   const proof=(ex.length>1&&ex[1]===ex[1].toLowerCase())?ex.charAt(0).toLowerCase()+ex.slice(1):ex;
-  const c=document.createElement("div");c.className="card new";
-  const esc=s=>String(s||"").replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
-  c.innerHTML=`<div class="was"><span class="x">✕</span><s>${esc(k)}</s></div>
-  <div class="lead">${esc(ADJ[k])} профессионал в области комплаенса с опытом работы ${esc(exp)} в ${esc(sector)}; специализация — ${esc(expertise)}. ${esc(val)}.</div>
-  <div class="proof"><span class="ok">✓</span><span>Результат: ${esc(proof)}.</span></div>`;
-  c.onclick=()=>{const f=document.getElementById("focus");f.innerHTML="";const cc=c.cloneNode(true);cc.classList.remove("new");f.appendChild(cc);f.classList.add("on");};
-  setTimeout(()=>c.classList.remove("new"),6000);
-  return c;
+  return `<div class="sheet${isNew?" new":""}"><div class="nm"><b>${esc(role).toUpperCase()}</b></div>
+  <div class="ct"><i></i> | <i></i> | LinkedIn | Казахстан</div><div class="rule"></div>
+  <div class="lead">Профессионал в области комплаенса с опытом работы ${esc(exp)} в ${esc(sector)}; специализация — ${esc(expertise)}. ${esc(val)}.</div>
+  <div class="proof"><span class="ok">✓</span><span>Результат: ${esc(proof)}.</span></div></div>`;
 }
+let pauseT=null;
+function render(newKey){
+  document.getElementById("empty").style.display=items.length?"none":"block";
+  wall.classList.remove("scroll"); wall.style.transform="";
+  const body=items.map(it=>html(it.r,it.key===newKey)).join("");
+  wall.innerHTML=body;
+  wall.querySelectorAll(".sheet").forEach((el,i)=>el.onclick=()=>focusOn(items[i].r));
+  clearTimeout(pauseT);
+  pauseT=setTimeout(()=>{
+    wall.querySelectorAll(".sheet.new").forEach(e=>e.classList.remove("new"));
+    const gap=parseFloat(getComputedStyle(wall).rowGap)||0; const h=wall.scrollHeight+gap;
+    if(h>view.clientHeight){
+      wall.innerHTML=body.replace(/ new"/g,'"')+body.replace(/ new"/g,'"');
+      wall.querySelectorAll(".sheet").forEach((el,i)=>el.onclick=()=>focusOn(items[i%items.length].r));
+      wall.style.setProperty("--h",h+"px");
+      wall.style.setProperty("--dur",Math.max(20,h/40)+"s");
+      wall.classList.add("scroll");
+    }
+  },newKey?7000:1500);
+}
+function focusOn(r){const f=document.getElementById("focus");f.innerHTML=html(r,false);f.classList.add("on");}
 document.getElementById("focus").onclick=e=>e.currentTarget.classList.remove("on");
-function layout(){
-  const cards=wall.querySelectorAll(".card").length;
-  const cols=cards<=3?Math.max(cards,1):cards<=8?4:5;
-  wall.style.setProperty("--cols",cols);
-  const fs=cards<=3?2.4:cards<=8?1.8:1.5;
-  wall.style.setProperty("--fs1",fs+0.2+"vh");wall.style.setProperty("--fs2",fs+"vh");
-  while(wall.scrollHeight>wall.clientHeight+2 && wall.querySelectorAll(".card").length>1) wall.lastElementChild.remove();
-}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("focus").classList.remove("on");});
 window.onData=function(res){
   if(!res||res.status!=="ok") return;
   const rows=res.table.rows.map(r=>r.c.map(c=>c?(c.f||c.v):""));
-  let added=false;
-  rows.forEach((r,idx)=>{const key=r.join("|")+idx; if(seen.has(key))return; seen.add(key);
-    const e=wall.querySelector(".empty"); if(e) e.remove();
-    wall.prepend(build(r)); added=true;});
-  total=rows.length; document.getElementById("n").textContent=total;
-  if(added) layout();
+  const keys=rows.map((r,i)=>r.join("|")+"#"+i);
+  let newest=null, changed=keys.length!==items.length;
+  keys.forEach(k=>{if(!seen.has(k)){seen.add(k);newest=k;changed=true;}});
+  document.getElementById("n").textContent=rows.length;
+  if(!changed) return;
+  items=rows.map((r,i)=>({r,key:keys[i]})).reverse();
+  render(newest);
 };
 function poll(){
   const s=document.createElement("script");
@@ -78,5 +97,4 @@ function poll(){
   s.onload=s.onerror=()=>s.remove(); document.body.appendChild(s);
 }
 poll(); setInterval(poll,4000);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("focus").classList.remove("on");});
 </script></body></html>
