@@ -465,3 +465,15 @@ finish=function(){
 };
 })();
 </script>
+<script>(()=>{
+const prev=finish;
+finish=function(){
+  if(document.body.dataset.p7) return; document.body.dataset.p7=1;
+  prev();
+  const rows=document.querySelectorAll(".step .r"); if(!rows.length) return;
+  const v=rows[rows.length-1].querySelector(".v");
+  const two=["Смена компании","Экспертность и выступления"].includes(ans.goal);
+  v.textContent=two?"в течение 2 недель":"в течение месяца";
+};
+})();
+</script>
