@@ -400,3 +400,24 @@ finish=function(){
 };
 })();
 </script>
+<script>(()=>{
+const css=document.createElement("style");
+css.textContent=`.li{background:#fff;border-radius:16px;padding:16px 18px;margin-top:12px;border:1.5px solid #0a66c2}
+.li .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#0a66c2;font-weight:700;margin-bottom:6px}
+.li .h{font-size:17px;font-weight:600;line-height:1.35}.li .s{color:var(--muted);font-size:13px;margin-top:6px}
+.li button{margin-top:10px;width:100%;border:1.5px solid #0a66c2;background:#fff;color:#0a66c2;border-radius:12px;padding:12px;font:inherit;font-weight:650}`;
+document.head.appendChild(css);
+const prev=finish;
+finish=function(){
+  if(document.querySelector(".li")) return;
+  prev();
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const h=`${ans.role} | ${cap(ans.expertise)} | ${ans.value}`;
+  const d=document.createElement("div");d.className="li";
+  d.innerHTML=`<div class="lbl">Заголовок для LinkedIn</div><div class="h"></div><div class="s">Роль + специализация + ценность. Шапку выше — в раздел «Общие сведения» и в резюме.</div><button>Скопировать заголовок</button>`;
+  d.querySelector(".h").textContent=h;
+  d.querySelector("button").onclick=e=>{(navigator.clipboard?navigator.clipboard.writeText(h):Promise.reject()).then(()=>{e.target.textContent="Скопировано";},()=>{prompt("Скопируйте:",h);});};
+  document.querySelector("#result .cv").after(d);
+};
+})();
+</script>
