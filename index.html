@@ -433,3 +433,35 @@ finish=function(){
 };
 })();
 </script>
+<script>(()=>{
+const css=document.createElement("style");
+css.textContent=`.step{background:#fff;border-radius:16px;padding:16px 18px;margin-top:12px;border:1.5px solid var(--ink)}
+.step .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.step .r{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.step .r:first-of-type{border-top:0}
+.step .k{flex:0 0 92px;color:var(--muted);font-size:13px;padding-top:2px}.step .v{font-size:15px;line-height:1.4}
+.step .en{margin-top:8px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}`;
+document.head.appendChild(css);
+const EN={"Комплаенс-офицер":"Compliance Officer","Специалист по ПОД/ФТ":"AML/KYC Specialist","Санкционный аналитик":"Sanctions Compliance Analyst","Руководитель комплаенс-функции":"Head of Compliance","Юрист":"Compliance Counsel","Риск-менеджер или аудитор":"Risk Manager / Internal Auditor"};
+const S={
+"Рост в своей компании":["Посчитайте один результат за год в цифрах: дни, кейсы, сэкономленные часы","Одна страница с цифрой для разговора с руководителем",30],
+"Смена компании":["Вставьте шапку и заголовок в резюме и LinkedIn, добавьте 2 строки с цифрами в опыт","Обновлённое резюме и профиль, готовые к отклику",14],
+"Работа за рубежом":["Сделайте английскую версию шапки и заголовка, ищите вакансии по английскому названию роли","Профиль на английском",30],
+"Новая область комплаенса":["Разберите 3 свежих кейса из новой области, по каждому — выводы на полстраницы","3 короткие записки, которые можно показать на собеседовании",30],
+"Экспертность и выступления":["Опубликуйте в LinkedIn один пост о кейсе из своей практики","Пост, на который можно сослаться",14]};
+const prev=finish;
+finish=function(){
+  if(document.querySelector(".step")) return;
+  prev();
+  const s=S[ans.goal]; if(!s) return;
+  const d=new Date(Date.now()+s[2]*864e5).toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
+  const b=document.createElement("div");b.className="step";
+  b.innerHTML=`<div class="lbl">Ваш следующий шаг</div>
+  <div class="r"><div class="k">Что сделать</div><div class="v"></div></div>
+  <div class="r"><div class="k">Что останется</div><div class="v"></div></div>
+  <div class="r"><div class="k">Срок</div><div class="v">до ${d}</div></div>`;
+  const v=b.querySelectorAll(".v");v[0].textContent=s[0];v[1].textContent=s[1];
+  if(ans.goal==="Работа за рубежом"&&EN[ans.role]){const e=document.createElement("div");e.className="en";e.innerHTML="Ваша роль по-английски: <b></b>";e.querySelector("b").textContent=EN[ans.role];b.appendChild(e);}
+  (document.querySelector("#result .li")||document.querySelector("#result .cv")).after(b);
+};
+})();
+</script>
