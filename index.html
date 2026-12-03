@@ -421,3 +421,15 @@ finish=function(){
 };
 })();
 </script>
+<script>(()=>{
+const prev=finish;
+finish=function(){
+  if(document.body.dataset.p5) return; document.body.dataset.p5=1;
+  prev();
+  const t=document.getElementById("rTitle");
+  t.textContent=t.textContent.replace(/^.*?профессионал/,"Профессионал");
+  const full=t.textContent+" "+document.getElementById("rProof").textContent;
+  document.getElementById("copyBtn").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).then(()=>{document.getElementById("copyBtn").textContent="Скопировано";},()=>{prompt("Скопируйте:",full);});};
+};
+})();
+</script>
