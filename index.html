@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Соберите свою шапку · Compliance Forum 2026</title>
+<style>
+  :root{
+    --bg:#f4f1ec; --card:#ffffff; --ink:#1c1b19; --muted:#6f6a62; --line:#e2ddd4;
+    --red:#c8312b; --red-bg:#fbeceb; --green:#1f7a4a; --green-bg:#e8f4ed; --accent:#1c1b19;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 120px}
+  header .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  header h1{font-size:28px;line-height:1.15;margin:6px 0 4px;font-weight:700}
+  header p{margin:0;color:var(--muted)}
+  .progress{height:4px;background:var(--line);border-radius:4px;margin:18px 0 6px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .step-count{font-size:13px;color:var(--muted)}
+  .q{display:none;background:var(--card);border-radius:16px;padding:20px 16px;margin-top:14px;
+     box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .q.on{display:block}
+  .q h2{font-size:19px;line-height:1.3;margin:0 0 14px;font-weight:650}
+  .q .hint{color:var(--muted);font-size:14px;margin:-8px 0 14px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;
+       border-radius:12px;padding:13px 14px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+  .opt.sel{border-color:var(--accent);background:#f7f5f1;box-shadow:inset 0 0 0 1px var(--accent)}
+  .qual{padding:12px 14px}
+  .bad{display:flex;align-items:center;gap:8px;color:var(--red);font-weight:600}
+  .bad s{text-decoration-thickness:2px}
+  .x{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+     background:var(--red-bg);color:var(--red);font-size:13px;font-weight:800;flex:none}
+  .good{display:flex;gap:8px;margin-top:6px;color:var(--green)}
+  .ok{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+      background:var(--green-bg);color:var(--green);font-size:13px;font-weight:800;flex:none;margin-top:1px}
+  textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:12px;padding:12px;
+           font:inherit;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  .example{font-size:14px;color:var(--muted);margin-top:8px}
+  .nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);
+       padding:24px 16px calc(16px + env(safe-area-inset-bottom))}
+  .nav .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+  .btn{flex:1;border:0;border-radius:12px;padding:15px;font:inherit;font-weight:650;cursor:pointer}
+  .btn.main{background:var(--accent);color:#fff}
+  .btn.main:disabled{opacity:.35}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);flex:0 0 auto;padding:15px 18px}
+  #result{display:none;margin-top:14px}
+  #result.on{display:block}
+  .cv{background:#fff;border-radius:16px;padding:22px 18px;border:1.5px solid var(--ink)}
+  .cv .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .cv .title{font-size:20px;font-weight:700;line-height:1.25}
+  .cv .line{margin-top:8px}
+  .cv .proof{margin-top:12px;display:flex;gap:8px;color:var(--green);font-weight:600}
+  .lesson{background:#fff;border-radius:16px;padding:16px 18px;margin-top:12px}
+  .lesson .row{margin:6px 0}
+  .tip{background:#fff;border-radius:16px;padding:16px 18px;margin-top:12px;color:var(--ink)}
+  .tip b{display:block;margin-bottom:4px}
+  .copy{margin-top:14px;width:100%}
+  .sent{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+  .foot{margin-top:18px;font-size:14px;color:var(--muted);text-align:center}
+  .foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Compliance Forum 2026 · 3 минуты</div>
+    <h1>Соберите свою шапку</h1>
+    <p>Выберите варианты — в конце вы увидите готовую шапку резюме.</p>
+  </header>
+
+  <div id="quiz">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="step-count" id="count"></div>
+
+    <section class="q" data-key="consent" data-type="choice">
+      <h2>Можно разобрать вашу шапку на сцене анонимно?</h2>
+      <button class="opt">Да</button><button class="opt">Нет</button>
+    </section>
+
+    <section class="q" data-key="role" data-type="choice">
+      <h2>Ваша роль</h2>
+      <button class="opt">Комплаенс-офицер</button>
+      <button class="opt">Специалист по ПОД/ФТ</button>
+      <button class="opt">Санкционный аналитик</button>
+      <button class="opt">Руководитель комплаенс-функции</button>
+      <button class="opt">Юрист по комплаенсу</button>
+      <button class="opt">Риск-менеджер или аудитор</button>
+    </section>
+
+    <section class="q" data-key="exp" data-type="choice">
+      <h2>Опыт в комплаенсе</h2>
+      <button class="opt">до 2 лет</button>
+      <button class="opt">2–5 лет</button>
+      <button class="opt">5–10 лет</button>
+      <button class="opt">больше 10 лет</button>
+    </section>
+
+    <section class="q" data-key="sector" data-type="choice">
+      <h2>Где вы работаете сейчас или работали дольше всего</h2>
+      <button class="opt">банке второго уровня</button>
+      <button class="opt">финтехе</button>
+      <button class="opt">МФЦА</button>
+      <button class="opt">госсекторе и квазигоссекторе</button>
+      <button class="opt">промышленности и недропользовании</button>
+      <button class="opt">консалтинге</button>
+    </section>
+
+    <section class="q" data-key="expertise" data-type="choice">
+      <h2>Ваша главная экспертиза</h2>
+      <button class="opt">санкционный комплаенс</button>
+      <button class="opt">ПОД/ФТ, KYC и EDD</button>
+      <button class="opt">антикоррупция</button>
+      <button class="opt">внутренние расследования</button>
+      <button class="opt">комплаенс-риски</button>
+      <button class="opt">работа с регулятором</button>
+      <button class="opt">защита данных</button>
+    </section>
+
+    <section class="q" data-key="value" data-type="choice">
+      <h2>Какую ценность вы даёте бизнесу</h2>
+      <button class="opt">Снижаю регуляторный риск, не замедляя бизнес</button>
+      <button class="opt">Ускоряю онбординг клиентов</button>
+      <button class="opt">Сокращаю ложные срабатывания</button>
+      <button class="opt">Готовлю компанию к проверкам</button>
+      <button class="opt">Выстраиваю комплаенс-функцию с нуля</button>
+      <button class="opt">Обучаю сотрудников</button>
+    </section>
+
+    <section class="q" data-key="quality" data-type="quality">
+      <h2>Какое качество вы хотите показать?</h2>
+      <p class="hint">Красным — слово, которое в резюме не работает. Зелёным — как показать то же качество делом.</p>
+      <div id="qualities"></div>
+    </section>
+
+    <section class="q" data-key="example" data-type="text">
+      <h2>Ваш пример к этому качеству</h2>
+      <p class="hint" id="exHint">Одно предложение: что вы сделали и какой получился результат.</p>
+      <textarea id="exText" placeholder="Сократила онбординг корпоративных клиентов с 10 до 4 дней"></textarea>
+      <div class="example">Пример: «Сократила онбординг корпоративных клиентов с 10 до 4 дней»</div>
+    </section>
+
+    <section class="q" data-key="goal" data-type="choice">
+      <h2>Ваша цель на ближайший год</h2>
+      <button class="opt">Рост в своей компании</button>
+      <button class="opt">Смена компании</button>
+      <button class="opt">Работа за рубежом</button>
+      <button class="opt">Новая область комплаенса</button>
+      <button class="opt">Экспертность и выступления</button>
+    </section>
+  </div>
+
+  <div id="result">
+    <div class="cv">
+      <div class="lbl">Ваша шапка</div>
+      <div class="title" id="rTitle"></div>
+      <div class="line" id="rLine"></div>
+      <div class="proof"><span class="ok">✓</span><span id="rProof"></span></div>
+    </div>
+
+    <div class="lesson">
+      <div class="row bad"><span class="x">✕</span><span>Не пишите: <s id="rBad"></s></span></div>
+      <div class="row good"><span class="ok">✓</span><span>Пишите факт — как в строке выше.</span></div>
+    </div>
+
+    <div class="tip" id="rTip"></div>
+
+    <button class="btn main copy" id="copyBtn">Скопировать шапку</button>
+    <div class="sent" id="sent"></div>
+    <div class="foot">Вопросы — в LinkedIn:<br><a href="https://www.linkedin.com/in/kangereyeva" target="_blank" rel="noopener">linkedin.com/in/kangereyeva</a></div>
+  </div>
+</div>
+
+<div class="nav" id="nav"><div class="in">
+  <button class="btn ghost" id="back">Назад</button>
+  <button class="btn main" id="next" disabled>Дальше</button>
+</div></div>
+
+<iframe name="gf_sink" id="gf_sink" style="display:none" title="sink"></iframe>
+
+<script>
+/* Google Form connection: answers land in the form's linked sheet. */
+const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSd1zuwdwNfZ9HNjXSPaipNROF5dwggt4syZR_jvg9y6ZXF9-A/formResponse";
+const ENTRY = {
+  consent:"entry.1135809081", role:"entry.1638555419", exp:"entry.2082838454", sector:"entry.1976119291",
+  expertise:"entry.2063575261", value:"entry.1336337978", quality:"entry.854969705",
+  example:"entry.1197860732", goal:"entry.230370380"
+};
+
+const QUALITIES = [
+  ["Ответственный","Привёл(а) команду к результату в проекте","Привела команду из 4 человек к запуску EDD-процедуры за 2 месяца"],
+  ["Коммуникабельный","Согласовал(а) решение между бизнесом, правлением и регулятором","Согласовала новый порог мониторинга с бизнесом, правлением и АФМ за 3 недели"],
+  ["Стрессоустойчивый","Довёл(а) проверку или проект до конца в сжатый срок","Закрыла предписание регулятора за 10 дней вместо 30"],
+  ["Внимательный","Нашёл(ла) риск до того, как он стал штрафом","Выявила санкционное совпадение в цепочке владения до проведения платежа"],
+  ["Обучаемый","Освоил(а) новую норму или инструмент и внедрил(а) в работу","Внедрила новый скрининг-инструмент за месяц и обучила 30 сотрудников"],
+  ["Инициативный","Автоматизировал(а) процесс и сократил(а) время или ошибки","Автоматизировала отчётность и сократила ложные срабатывания на 40%"]
+];
+const qBox = document.getElementById("qualities");
+QUALITIES.forEach(([bad,good])=>{
+  const b=document.createElement("button");
+  b.className="opt qual";
+  b.dataset.value=`❌ ${bad} → ✅ ${good}`;
+  b.innerHTML=`<div class="bad"><span class="x">✕</span><s>${bad}</s></div>
+               <div class="good"><span class="ok">✓</span><span>${good}</span></div>`;
+  qBox.appendChild(b);
+});
+
+const steps=[...document.querySelectorAll(".q")];
+const ans={};
+let i=0;
+const bar=document.getElementById("bar"), count=document.getElementById("count");
+const next=document.getElementById("next"), back=document.getElementById("back");
+const exText=document.getElementById("exText");
+
+steps.forEach(s=>{
+  s.querySelectorAll(".opt").forEach(o=>{
+    o.addEventListener("click",()=>{
+      s.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
+      o.classList.add("sel");
+      ans[s.dataset.key]=o.dataset.value||o.textContent.trim();
+      update();
+      setTimeout(()=>{ if(steps[i]===s) go(1); },220);
+    });
+  });
+});
+exText.addEventListener("input",()=>{ans.example=exText.value.trim();update();});
+
+function update(){
+  steps.forEach((s,k)=>s.classList.toggle("on",k===i));
+  bar.style.width=((i)/(steps.length))*100+"%";
+  count.textContent=`Вопрос ${i+1} из ${steps.length}`;
+  const key=steps[i].dataset.key;
+  next.disabled = !ans[key];
+  next.textContent = i===steps.length-1 ? "Показать шапку" : "Дальше";
+  back.style.visibility = i===0 ? "hidden" : "visible";
+  if(key==="example"){
+    const q=QUALITIES.find(q=>ans.quality && ans.quality.includes(q[0]));
+    if(q){ exText.placeholder=q[2];
+      document.getElementById("exHint").textContent=`Вместо «${q[0].toLowerCase()}» — одно предложение: что вы сделали и какой получился результат.`; }
+  }
+}
+function go(d){
+  if(d>0 && i===steps.length-1){ finish(); return; }
+  i=Math.max(0,Math.min(steps.length-1,i+d)); update(); window.scrollTo({top:0,behavior:"smooth"});
+  if(steps[i].dataset.key==="example") setTimeout(()=>exText.focus(),250);
+}
+next.addEventListener("click",()=>go(1));
+back.addEventListener("click",()=>go(-1));
+
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const TIPS={
+  "Рост в своей компании":["Для роста внутри","Поставьте эту строку в LinkedIn и во внутренний профиль: руководитель увидит результат, а не должность."],
+  "Смена компании":["Для смены компании","Первые две строки — то, что рекрутер видит за секунды. Цифра в строке с ✓ важнее списка обязанностей."],
+  "Работа за рубежом":["Для работы за рубежом","Сделайте английскую версию этой же шапки. Законы и регуляторов называйте так, как их поймут за пределами Казахстана."],
+  "Новая область комплаенса":["Для новой области","Оставьте результат, но покажите, что он переносится: процесс, риск и цифра понятны в любой области."],
+  "Экспертность и выступления":["Для экспертности","Эта строка — готовое представление для модератора. Добавьте одну тему, о которой вы готовы говорить."]
+};
+
+function finish(){
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("nav").style.display="none";
+  const exp = ans.exp==="больше 10 лет" ? "более 10 лет" : ans.exp;
+  const title=`${ans.role} · ${exp} в комплаенсе`;
+  const line=`Опыт в ${ans.sector}. ${cap(ans.expertise)}. ${ans.value}.`;
+  const proof=ans.example.replace(/\.$/,"")+".";
+  document.getElementById("rTitle").textContent=title;
+  document.getElementById("rLine").textContent=line;
+  document.getElementById("rProof").textContent=proof;
+  const q=QUALITIES.find(q=>ans.quality.includes(q[0]));
+  document.getElementById("rBad").textContent=q?q[0].toLowerCase():"";
+  const t=TIPS[ans.goal]; document.getElementById("rTip").innerHTML=t?`<b>${t[0]}</b>${t[1]}`:"";
+  document.getElementById("result").classList.add("on");
+  window.scrollTo({top:0});
+  document.getElementById("copyBtn").onclick=()=>{
+    const txt=`${title}\n${line}\n✓ ${proof}`;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(
+      ()=>{document.getElementById("copyBtn").textContent="Скопировано";},
+      ()=>{prompt("Скопируйте:",txt);});
+  };
+  submit();
+}
+
+function submit(){
+  const f=document.createElement("form");
+  f.action=FORM_ACTION; f.method="POST"; f.target="gf_sink"; f.style.display="none";
+  for(const k in ENTRY){
+    const inp=document.createElement("input"); inp.type="hidden"; inp.name=ENTRY[k]; inp.value=ans[k]||""; f.appendChild(inp);
+  }
+  document.body.appendChild(f); f.submit();
+  document.getElementById("sent").textContent="Ответ отправлен. Разбор — сейчас на сцене.";
+}
+update();
+</script>
+</body>
+</html>
