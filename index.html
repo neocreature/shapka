@@ -338,3 +338,38 @@ go=function(d){
 };
 })();
 </script>
+<script>(()=>{
+const css=document.createElement("style");
+css.textContent=`.was{background:#fff;border-radius:16px;padding:18px;border:1.5px dashed var(--red);margin-bottom:10px}
+.was .lbl,.cv .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.was .lbl{color:var(--red)}.cv .lbl{color:var(--green)!important}
+.was .txt{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px;line-height:1.4}
+.was .why{color:var(--muted);font-size:14px;margin-top:8px}
+.arrow{text-align:center;font-size:22px;color:var(--muted);margin:2px 0 8px}
+.sheet{background:#fff;border-radius:16px;padding:16px 18px;margin-top:12px}
+.sheet h3{font-size:16px;margin:0 0 4px}.sheet .sub{color:var(--muted);font-size:14px;margin-bottom:8px}
+.sheet .r{padding:10px 0;border-top:1px solid var(--line)}
+.sheet .b{color:var(--red);text-decoration:line-through;font-weight:600}
+.sheet .g{color:var(--green);margin-top:3px}`;
+document.head.appendChild(css);
+const SW=[["Ответственный","Запуск EDD-процедуры командой из 4 человек за 2 месяца"],["Командный игрок","Проект с ИТ и бизнесом: новый онбординг запущен на 2 недели раньше срока"],["Коммуникабельный","Согласование порога мониторинга с бизнесом, правлением и регулятором за 3 недели"],["Стрессоустойчивый","Закрытие предписания регулятора за 10 дней вместо 30"],["Внимательный","Выявление санкционного совпадения в цепочке владения до платежа"],["Обучаемый","Внедрение скрининг-инструмента за месяц и обучение 30 сотрудников"],["Инициативный","Сокращение ложных срабатываний на 40% за счёт настройки правил"],["Нацелен на результат","Подготовка к проверке за неделю, без замечаний по итогам"]];
+const prev=finish;
+finish=function(){
+  if(document.querySelector(".was")) return;
+  prev();
+  const q=(SW.find(s=>ans.quality&&ans.quality.includes(s[0]))||SW[3])[0];
+  const others=["стрессоустойчивый","коммуникабельный","командный игрок","нацелен на результат"].filter(w=>w!==q.toLowerCase()).slice(0,2);
+  const exp=ans.exp==="больше 10 лет"?"более 10 лет":ans.exp;
+  const was=document.createElement("div");was.className="was";
+  was.innerHTML=`<div class="lbl">✕ Так пишут почти все</div><div class="txt">${q}, ${others.join(", ")} ${ans.role.toLowerCase()} с опытом ${exp}. Знаю требования законодательства.</div><div class="why">Это может написать любой. Рекрутер не видит, что вы сделали.</div>`;
+  const cv=document.querySelector("#result .cv");
+  cv.querySelector(".lbl").textContent="✓ Так видно, кто вы";
+  cv.parentNode.insertBefore(was,cv);
+  const ar=document.createElement("div");ar.className="arrow";ar.textContent="↓";cv.parentNode.insertBefore(ar,cv);
+  const sh=document.createElement("div");sh.className="sheet";
+  sh.innerHTML=`<h3>Шпаргалка: слово → факт</h3><div class="sub">Каждое зачёркнутое слово можно заменить фактом — подставьте свои цифры.</div>`+
+    SW.map(([b,g])=>`<div class="r"><div class="b">${b}</div><div class="g">✓ ${g}</div></div>`).join("");
+  const lesson=document.querySelector("#result .lesson"); if(lesson) lesson.replaceWith(sh); else cv.after(sh);
+};
+})();
+</script>
