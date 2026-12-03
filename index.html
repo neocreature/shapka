@@ -373,3 +373,30 @@ finish=function(){
 };
 })();
 </script>
+<script>(()=>{
+document.querySelectorAll('[data-key="role"] .opt').forEach(b=>{if(b.textContent.trim()==="Юрист по комплаенсу")b.textContent="Юрист";});
+const ADJ={"Ответственный":"Ответственный","Коммуникабельный":"Коммуникабельный","Стрессоустойчивый":"Стрессоустойчивый","Внимательный":"Внимательный к деталям","Обучаемый":"Быстро обучающийся","Инициативный":"Инициативный"};
+const prev=finish;
+finish=function(){
+  if(document.querySelector(".was")) return;
+  prev();
+  const k=Object.keys(ADJ).find(x=>ans.quality&&ans.quality.includes(x))||"Внимательный";
+  const exp=ans.exp==="больше 10 лет"?"более 10 лет":ans.exp;
+  const val=ans.value.replace(/^Готовлю/,"Готовит").replace(/^(\S+)ю(?=\s)/,"$1ет");
+  const ex=ans.example.replace(/\.$/,"");
+  const proof=(ex.length>1&&ex[1]===ex[1].toLowerCase())?ex.charAt(0).toLowerCase()+ex.slice(1):ex;
+  const lead=`${ADJ[k]} профессионал в области комплаенса с опытом работы ${exp} в ${ans.sector}; специализация — ${ans.expertise}. ${val}.`;
+  const t=document.getElementById("rTitle");
+  t.style.fontSize="18px";t.style.fontWeight="500";t.style.lineHeight="1.45";
+  t.textContent=lead;
+  document.getElementById("rLine").style.display="none";
+  document.getElementById("rProof").textContent="Результат: "+proof+".";
+  const w=document.querySelector(".was .why"); if(w) w.textContent="Прилагательное без факта ничего не доказывает. Одно качество + результат — и вам верят.";
+  const full=`${lead} Результат: ${proof}.`;
+  document.getElementById("copyBtn").onclick=()=>{
+    (navigator.clipboard?navigator.clipboard.writeText(full):Promise.reject()).then(
+      ()=>{document.getElementById("copyBtn").textContent="Скопировано";},()=>{prompt("Скопируйте:",full);});
+  };
+};
+})();
+</script>
