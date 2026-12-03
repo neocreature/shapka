@@ -296,3 +296,45 @@ update();
 </body>
 </html>
 <script>(()=>{const f=finish;let done=false;finish=function(){if(done)return;done=true;f();};})();</script>
+<script>
+(()=>{
+const css=document.createElement("style");
+css.textContent=`.chips-l{font-size:14px;color:var(--muted);margin:4px 0 6px}
+.chip{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--green-bg);color:var(--green);border-radius:12px;padding:11px 13px;margin:6px 0;font:inherit;font-size:15px;cursor:pointer}
+.chip.sel{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}#chips{margin-bottom:12px}`;
+document.head.appendChild(css);
+const EX={
+"Ответственный":["Запуск EDD-процедуры командой из 4 человек за 2 месяца","Руководство внедрением AML-системы: запуск в срок и в бюджете","Подготовка комплаенс-функции к аудиту без замечаний"],
+"Коммуникабельный":["Согласование нового порога мониторинга с бизнесом, правлением и регулятором за 3 недели","Решение спорного кейса клиента без потери сделки и без нарушения требований","Ответы на запросы регулятора в срок, без повторных писем"],
+"Стрессоустойчивый":["Закрытие предписания регулятора за 10 дней вместо 30","Проверка 300 клиентов по новым санкционным спискам за 48 часов","Подготовка к внеплановой проверке за неделю, без замечаний по итогам"],
+"Внимательный":["Выявление санкционного совпадения в цепочке владения до проведения платежа","Обнаружение схемы дробления платежей до сообщения регулятора","Пересмотр 120 досье клиентов: 15 переведены в высокий риск"],
+"Обучаемый":["Внедрение нового скрининг-инструмента за месяц и обучение 30 сотрудников","Обновление внутренних политик под новый закон до его вступления в силу","Сертификация (CAMS / ICA) и применение методики в работе отдела"],
+"Инициативный":["Сокращение ложных срабатываний на 40% за счёт настройки правил","Автоматизация отчётности регулятору: с 3 дней до 4 часов","Сокращение онбординга корпоративных клиентов с 10 до 4 дней"]};
+const sec=document.querySelector('[data-key="example"]');
+const ta=document.getElementById("exText");
+sec.querySelector(".example")?.remove();
+const l1=document.createElement("div");l1.className="chips-l";l1.textContent="Выберите вариант — его можно поправить под себя:";
+const box=document.createElement("div");box.id="chips";
+const l2=document.createElement("div");l2.className="chips-l";l2.textContent="Или напишите своё:";
+sec.insertBefore(l1,ta);sec.insertBefore(box,ta);sec.insertBefore(l2,ta);
+let shownFor=null;
+const oldUpdate=update;
+update=function(){
+  oldUpdate();
+  if(steps[i].dataset.key!=="example") return;
+  ta.placeholder="Например: сокращение онбординга корпоративных клиентов с 10 до 4 дней";
+  const q=Object.keys(EX).find(k=>ans.quality&&ans.quality.includes(k));
+  if(!q) return;
+  document.getElementById("exHint").textContent=`Вместо «${q.toLowerCase()}» — что вы сделали и какой получился результат.`;
+  if(shownFor===q) return; shownFor=q; box.innerHTML="";
+  EX[q].forEach(t=>{const c=document.createElement("button");c.className="chip";c.textContent="✓ "+t;
+    c.onclick=()=>{box.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
+      ta.value=t;ans.example=t;update();};
+    box.appendChild(c);});
+};
+go=function(d){
+  if(d>0&&i===steps.length-1){finish();return;}
+  i=Math.max(0,Math.min(steps.length-1,i+d));update();window.scrollTo({top:0,behavior:"smooth"});
+};
+})();
+</script>
